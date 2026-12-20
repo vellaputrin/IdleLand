@@ -1,0 +1,169 @@
+
+.login-content {
+  --background: #f5f8f2;
+}
+
+.login-wrapper {
+  min-height: 100%;
+  padding: 45px 28px 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #173d2e;
+}
+
+.brand-section {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.logo-container {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto;
+  border-radius: 21px;
+  background: #173d2e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-container ion-icon {
+  font-size: 36px;
+  color: #d8edc7;
+}
+
+.brand-section h1 {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin: 15px 0 3px;
+}
+
+.brand-section h1 span {
+  color: #78a66a;
+}
+
+.brand-section p {
+  color: #829487;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin: 5px 0;
+}
+
+.welcome-section {
+  margin-bottom: 28px;
+}
+
+.welcome-section h2 {
+  font-size: 27px;
+  font-weight: 750;
+  margin: 0 0 8px;
+  color: #173d2e;
+}
+
+.welcome-section p {
+  font-size: 13px;
+  color: #87958a;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.form-section {
+  width: 100%;
+}
+
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 9px;
+  color: #345343;
+}
+
+.input-group ion-input {
+  --background: #ffffff;
+  --border-color: #dce6da;
+  --border-radius: 13px;
+  --color: #173d2e;
+  --placeholder-color: #a5b1a7;
+  --highlight-color-focused: #78a66a;
+  font-size: 13px;
+  min-height: 52px;
+}
+
+.input-group ion-icon {
+  color: #78927d;
+  font-size: 19px;
+}
+
+.forgot-password {
+  text-align: right;
+  margin-top: -5px;
+  margin-bottom: 27px;
+}
+
+.forgot-password a {
+  color: #628d59;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-button {
+  --background: #173d2e;
+  --background-hover: #24543f;
+  --border-radius: 13px;
+  --box-shadow: none;
+  --color: #ffffff;
+  height: 52px;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: none;
+  margin: 0;
+}
+
+.register-section {
+  text-align: center;
+  margin-top: 28px;
+}
+
+.register-section p {
+  font-size: 12px;
+  color: #87958a;
+}
+
+.register-section a {
+  color: #628d59;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.footer-section {
+  text-align: center;
+  margin-top: 45px;
+}
+
+.footer-section p {
+  color: #a1b0a3;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+@media (max-height: 700px) {
+  .login-wrapper {
+    padding-top: 25px;
+  }
+
+  .brand-section {
+    margin-bottom: 25px;
+  }
+
+  .footer-section {
+    margin-top: 25px;
+  }
+}

@@ -1,9 +1,14 @@
 
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { IonContent, IonIcon } from '@ionic/angular';
+
+import { addIcons } from 'ionicons';
 import {
-  IonContent,
-  IonIcon
-} from '@ionic/angular/standalone';
+  leafOutline,
+  mapOutline,
+  locationOutline
+} from 'ionicons/icons';
 
 @Component({
   selector: 'app-home',
@@ -14,6 +19,19 @@ import {
     IonIcon
   ],
 })
-export class HomePage {
-  constructor() {}
+export class HomePage implements OnInit {
+
+  constructor(private router: Router) {
+    addIcons({
+      leafOutline,
+      mapOutline,
+      locationOutline
+    });
+  }
+
+  ngOnInit() {
+    setTimeout(() => {
+      this.router.navigateByUrl('/login');
+    }, 3000);
+  }
 }

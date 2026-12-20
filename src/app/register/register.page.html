@@ -1,0 +1,77 @@
+<ion-content [fullscreen]="true" class="register-content">
+
+  <div class="register-wrapper">
+
+    <!-- Brand -->
+    <div class="brand-section">
+      <div class="logo-container">
+        <ion-icon name="leaf-outline"></ion-icon>
+      </div>
+
+      <h1>Idle<span>Land</span></h1>
+      <p>Discover. Map. Utilize.</p>
+    </div>
+
+    <!-- Welcome -->
+    <div class="welcome-section">
+      <h2>Create Account</h2>
+      <p>Daftarkan dirimu dan mulai jelajahi potensi lahan.</p>
+    </div>
+
+    <!-- Register Form -->
+    <div class="form-section">
+
+      <div class="input-group">
+        <label>Nama Lengkap</label>
+        <ion-input type="text" placeholder="Masukkan nama lengkap" fill="outline">
+          <ion-icon slot="start" name="person-outline"></ion-icon>
+        </ion-input>
+      </div>
+
+      <div class="input-group">
+        <label>Email Address</label>
+        <ion-input type="email" placeholder="Masukkan email" fill="outline">
+          <ion-icon slot="start" name="mail-outline"></ion-icon>
+        </ion-input>
+      </div>
+
+      <div class="input-group">
+        <label>Password</label>
+        <ion-input [type]="showPassword ? 'text' : 'password'" placeholder="Buat password" fill="outline">
+          <ion-icon slot="start" name="lock-closed-outline"></ion-icon>
+
+          <ion-icon slot="end" [name]="showPassword ? 'eye-off-outline' : 'eye-outline'" (click)="togglePassword()">
+          </ion-icon>
+        </ion-input>
+      </div>
+
+      <div class="input-group">
+        <label>Konfirmasi Password</label>
+        <ion-input [type]="showConfirmPassword ? 'text' : 'password'" placeholder="Ulangi password" fill="outline">
+          <ion-icon slot="start" name="lock-closed-outline"></ion-icon>
+
+          <ion-icon slot="end" [name]="showConfirmPassword ? 'eye-off-outline' : 'eye-outline'"
+            (click)="toggleConfirmPassword()">
+          </ion-icon>
+        </ion-input>
+      </div>
+
+      <ion-button expand="block" class="register-button">
+        Create Account
+      </ion-button>
+
+    </div>
+
+    <!-- Login -->
+    <div class="login-section">
+      <p>Sudah punya akun? <a href="/login">Login</a></p>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer-section">
+      <p>LAND MAPPING & SPATIAL ANALYSIS</p>
+    </div>
+
+  </div>
+
+</ion-content>
