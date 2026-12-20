@@ -1,0 +1,164 @@
+
+.splash-content {
+  --background: #102d25;
+}
+
+.splash-wrapper {
+  min-height: 100%;
+  padding: 55px 28px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.brand-section {
+  margin-top: 25px;
+}
+
+.logo-container {
+  width: 75px;
+  height: 75px;
+  margin: auto;
+  border-radius: 24px;
+  background: #d8edc7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-container ion-icon {
+  font-size: 42px;
+  color: #173d2e;
+}
+
+.brand-section h1 {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin: 18px 0 5px;
+}
+
+.brand-section h1 span {
+  color: #a9d68b;
+}
+
+.tagline {
+  color: #c2d4c5;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.illustration {
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  background: #1b4436;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.circle {
+  position: absolute;
+  border: 1px solid rgba(216, 237, 199, 0.25);
+  border-radius: 50%;
+}
+
+.circle-one {
+  width: 185px;
+  height: 185px;
+}
+
+.circle-two {
+  width: 140px;
+  height: 140px;
+}
+
+.map-icon {
+  font-size: 100px;
+  color: #d8edc7;
+}
+
+.location-icon {
+  position: absolute;
+  font-size: 45px;
+  color: #a9d68b;
+  top: 25px;
+  right: 30px;
+}
+
+.leaf-icon {
+  position: absolute;
+  font-size: 38px;
+  color: #a9d68b;
+  bottom: 28px;
+  left: 30px;
+}
+
+.description {
+  max-width: 330px;
+}
+
+.description h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 5px 0;
+}
+
+.description p {
+  color: #c2d4c5;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 15px;
+}
+
+.bottom-section {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.loading-indicator {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin-bottom: 17px;
+}
+
+.loading-indicator span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a9d68b;
+  animation: pulse 1s infinite alternate;
+}
+
+.loading-indicator span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.loading-indicator span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.bottom-section p {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #91ae9a;
+}
+
+@keyframes pulse {
+  from {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
