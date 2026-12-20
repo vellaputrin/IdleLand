@@ -1,37 +1,85 @@
 /*
- * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
+ * IDLELAND - GLOBAL STYLES
  */
 
-/* Core CSS required for Ionic components to work properly */
+/* CORE IONIC */
 @import "@ionic/angular/css/core.css";
-
-/* Basic CSS for apps built with Ionic */
 @import "@ionic/angular/css/normalize.css";
 @import "@ionic/angular/css/structure.css";
 @import "@ionic/angular/css/typography.css";
 @import "@ionic/angular/css/display.css";
 
-/* Optional CSS utils that can be commented out */
 @import "@ionic/angular/css/padding.css";
 @import "@ionic/angular/css/float-elements.css";
 @import "@ionic/angular/css/text-alignment.css";
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
-
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+
+
+/* =========================================
+   IDLELAND CUSTOM ALERT
+========================================= */
+
+ion-alert.idleland-confirm-alert {
+  --backdrop-opacity: 0.5;
+  --background: #ffffff;
+  --width: 350px;
+  --max-width: calc(100% - 36px);
+  --min-width: 280px;
+  --border-radius: 20px;
+  --box-shadow: 0 18px 50px rgba(23, 61, 46, 0.18);
+}
+
+ion-alert.idleland-confirm-alert::part(container) {
+  background: #ffffff;
+  border: 1px solid #e7eee4;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+ion-alert.idleland-confirm-alert::part(title) {
+  color: #173d2e;
+  font-size: 20px;
+  font-weight: 800;
+  padding: 25px 22px 8px;
+}
+
+ion-alert.idleland-confirm-alert::part(message) {
+  color: #829087;
+  font-size: 13px;
+  line-height: 1.7;
+  padding: 5px 22px 20px;
+}
+
+ion-alert.idleland-confirm-alert::part(button-group) {
+  display: flex;
+  gap: 10px;
+  padding: 8px 18px 18px;
+}
+
+ion-alert.idleland-confirm-alert::part(button) {
+  flex: 1;
+  min-height: 43px;
+  margin: 0;
+  border: none;
+  border-radius: 11px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* TOMBOL BATAL */
+ion-alert.idleland-confirm-alert::part(button):first-child {
+  background: #edf3e9;
+  color: #54705d;
+}
+
+/* TOMBOL LOGOUT */
+ion-alert.idleland-confirm-alert::part(button):last-child {
+  background: #173d2e;
+  color: #ffffff;
+}

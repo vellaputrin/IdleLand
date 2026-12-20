@@ -1,3 +1,4 @@
+
 <ion-content [fullscreen]="true" class="register-content">
 
   <div class="register-wrapper">
@@ -23,48 +24,75 @@
 
       <div class="input-group">
         <label>Nama Lengkap</label>
-        <ion-input type="text" placeholder="Masukkan nama lengkap" fill="outline">
+        <ion-input
+          type="text"
+          placeholder="Masukkan nama lengkap"
+          fill="outline"
+          [(ngModel)]="name">
           <ion-icon slot="start" name="person-outline"></ion-icon>
         </ion-input>
       </div>
 
       <div class="input-group">
         <label>Email Address</label>
-        <ion-input type="email" placeholder="Masukkan email" fill="outline">
+        <ion-input
+          type="email"
+          placeholder="Masukkan email"
+          fill="outline"
+          [(ngModel)]="email">
           <ion-icon slot="start" name="mail-outline"></ion-icon>
         </ion-input>
       </div>
 
       <div class="input-group">
         <label>Password</label>
-        <ion-input [type]="showPassword ? 'text' : 'password'" placeholder="Buat password" fill="outline">
+        <ion-input
+          [type]="showPassword ? 'text' : 'password'"
+          placeholder="Buat password"
+          fill="outline"
+          [(ngModel)]="password">
           <ion-icon slot="start" name="lock-closed-outline"></ion-icon>
 
-          <ion-icon slot="end" [name]="showPassword ? 'eye-off-outline' : 'eye-outline'" (click)="togglePassword()">
+          <ion-icon
+            slot="end"
+            [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"
+            (click)="togglePassword()">
           </ion-icon>
         </ion-input>
       </div>
 
       <div class="input-group">
         <label>Konfirmasi Password</label>
-        <ion-input [type]="showConfirmPassword ? 'text' : 'password'" placeholder="Ulangi password" fill="outline">
+        <ion-input
+          [type]="showConfirmPassword ? 'text' : 'password'"
+          placeholder="Ulangi password"
+          fill="outline"
+          [(ngModel)]="confirmPassword">
           <ion-icon slot="start" name="lock-closed-outline"></ion-icon>
 
-          <ion-icon slot="end" [name]="showConfirmPassword ? 'eye-off-outline' : 'eye-outline'"
+          <ion-icon
+            slot="end"
+            [name]="showConfirmPassword ? 'eye-off-outline' : 'eye-outline'"
             (click)="toggleConfirmPassword()">
           </ion-icon>
         </ion-input>
       </div>
 
-      <ion-button expand="block" class="register-button">
-        Create Account
+      <ion-button
+        expand="block"
+        class="register-button"
+        (click)="register()"
+        [disabled]="isLoading">
+
+        {{ isLoading ? 'Creating Account...' : 'Create Account' }}
+
       </ion-button>
 
     </div>
 
     <!-- Login -->
     <div class="login-section">
-      <p>Sudah punya akun? <a href="/login">Login</a></p>
+      <p>Sudah punya akun? <a routerLink="/login">Login</a></p>
     </div>
 
     <!-- Footer -->

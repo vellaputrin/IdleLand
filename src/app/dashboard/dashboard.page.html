@@ -1,13 +1,178 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>dashboard</ion-title>
-  </ion-toolbar>
-</ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">dashboard</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true" class="dashboard-content">
+  <div class="dashboard-wrapper">
+
+    <!-- HEADER -->
+    <div class="top-header">
+      <div class="brand">
+        <div class="brand-icon">
+          <ion-icon name="leaf-outline"></ion-icon>
+        </div>
+        <div class="brand-text">
+          <h2>Idle<span>Land</span></h2>
+          <p>Discover. Map. Utilize.</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="notification-button">
+          <ion-icon name="notifications-outline"></ion-icon>
+        </button>
+
+        <button
+          class="profile-button"
+          (click)="toggleProfileMenu()">
+          <ion-icon name="person-circle-outline"></ion-icon>
+        </button>
+
+        <!-- PROFILE MENU -->
+        <div class="profile-menu" *ngIf="isProfileMenuOpen">
+          <div class="profile-info">
+            <ion-icon name="person-circle-outline"></ion-icon>
+            <div>
+              <h4>{{ userName }}</h4>
+              <p>{{ userEmail }}</p>
+            </div>
+          </div>
+
+          <div class="profile-divider"></div>
+
+          <button
+            class="logout-button"
+            (click)="logout()"
+            [disabled]="isLoggingOut">
+            <ion-icon name="log-out-outline"></ion-icon>
+            {{ isLoggingOut ? 'Keluar...' : 'Logout' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GREETING -->
+    <section class="welcome-section">
+      <p class="welcome-label">DASHBOARD</p>
+      <h1>Selamat Datang, <span>{{ userName }}!</span></h1>
+      <p class="welcome-description">
+        Temukan, petakan, dan analisis potensi lahan
+        untuk pemanfaatan ruang yang lebih optimal.
+      </p>
+    </section>
+
+    <!-- SEARCH -->
+    <div class="search-section">
+      <ion-icon name="search-outline"></ion-icon>
+      <input type="text" placeholder="Cari lokasi atau nama lahan...">
+    </div>
+
+    <!-- STATISTICS -->
+    <section class="statistics-section">
+      <div class="section-heading">
+        <div>
+          <p class="section-label">OVERVIEW</p>
+          <h2>Ringkasan Data</h2>
+        </div>
+      </div>
+
+      <div class="statistics-grid">
+        <div class="stat-card">
+          <div class="stat-icon green">
+            <ion-icon name="location-outline"></ion-icon>
+          </div>
+          <p>Total Lokasi</p>
+          <h3>0</h3>
+          <span>Lokasi terdata</span>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon orange">
+            <ion-icon name="layers-outline"></ion-icon>
+          </div>
+          <p>Total Luas</p>
+          <h3>0 <small>Ha</small></h3>
+          <span>Luas lahan terdata</span>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon blue">
+            <ion-icon name="map-outline"></ion-icon>
+          </div>
+          <p>Terpetakan</p>
+          <h3>0</h3>
+          <span>Titik lokasi</span>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon purple">
+            <ion-icon name="analytics-outline"></ion-icon>
+          </div>
+          <p>Potensi Lahan</p>
+          <h3>0</h3>
+          <span>Sudah dianalisis</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK MENU -->
+    <section class="menu-section">
+      <div class="section-heading">
+        <div>
+          <p class="section-label">EXPLORE IDLELAND</p>
+          <h2>Jelajahi Fitur</h2>
+        </div>
+      </div>
+
+      <div class="menu-grid">
+        <div class="menu-card">
+          <div class="menu-icon">
+            <ion-icon name="map-outline"></ion-icon>
+          </div>
+          <h3>Peta Lahan</h3>
+          <p>Lihat persebaran lokasi lahan melalui peta interaktif.</p>
+          <ion-icon name="arrow-forward-outline" class="menu-arrow"></ion-icon>
+        </div>
+
+        <div class="menu-card">
+          <div class="menu-icon">
+            <ion-icon name="layers-outline"></ion-icon>
+          </div>
+          <h3>Data Lahan</h3>
+          <p>Kelola informasi dan dokumentasi lokasi lahan.</p>
+          <ion-icon name="arrow-forward-outline" class="menu-arrow"></ion-icon>
+        </div>
+
+        <div class="menu-card">
+          <div class="menu-icon">
+            <ion-icon name="analytics-outline"></ion-icon>
+          </div>
+          <h3>Analisis Potensi</h3>
+          <p>Identifikasi potensi pemanfaatan lahan berdasarkan kondisi spasial.</p>
+          <ion-icon name="arrow-forward-outline" class="menu-arrow"></ion-icon>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECENT ACTIVITY -->
+    <section class="activity-section">
+      <div class="section-heading">
+        <div>
+          <p class="section-label">LATEST UPDATE</p>
+          <h2>Aktivitas Terbaru</h2>
+        </div>
+      </div>
+
+      <div class="empty-activity">
+        <div class="empty-icon">
+          <ion-icon name="leaf-outline"></ion-icon>
+        </div>
+        <h3>Belum Ada Aktivitas</h3>
+        <p>Aktivitas pengelolaan data lahan akan muncul di sini.</p>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="dashboard-footer">
+      <p>© 2026 IdleLand. Land Mapping & Spatial Analysis.</p>
+    </footer>
+
+  </div>
 </ion-content>

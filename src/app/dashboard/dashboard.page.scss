@@ -1,0 +1,544 @@
+
+.dashboard-content {
+  --background: #f5f8f2;
+}
+
+.dashboard-wrapper {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 45px;
+  color: #173d2e;
+}
+
+/* =================================
+   HEADER
+================================= */
+
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 42px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 48px;
+  height: 48px;
+  background: #173d2e;
+  color: white;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+}
+
+.brand-text h2 {
+  font-size: 23px;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -0.8px;
+}
+
+.brand-text h2 span {
+  color: #78a66a;
+}
+
+.brand-text p {
+  font-size: 10px;
+  color: #849589;
+  letter-spacing: 1.2px;
+  margin: 3px 0 0;
+}
+
+.header-actions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-actions > button {
+  width: 43px;
+  height: 43px;
+  border: 1px solid #e4eae1;
+  border-radius: 13px;
+  background: white;
+  color: #173d2e;
+  font-size: 21px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* =================================
+   PROFILE DROPDOWN
+================================= */
+
+.profile-menu {
+  position: absolute;
+  top: 55px;
+  right: 0;
+  width: 270px;
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid #e9eee7;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(23, 61, 46, 0.13);
+  z-index: 999;
+}
+
+.profile-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.profile-info ion-icon {
+  font-size: 42px;
+  color: #4e8b45;
+  flex-shrink: 0;
+}
+
+.profile-info h4 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #173d2e;
+  margin: 0 0 5px;
+}
+
+.profile-info p {
+  font-size: 11px;
+  color: #89958b;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.profile-divider {
+  height: 1px;
+  background: #e9eee7;
+  margin: 16px 0;
+}
+
+/* LOGOUT BUTTON */
+
+.header-actions .logout-button {
+  width: 100%;
+  height: 42px;
+  min-height: 42px;
+  padding: 0 13px;
+
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+
+  border: none;
+  border-radius: 10px;
+  background: #fff0ed;
+  color: #d9534f;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.header-actions .logout-button ion-icon {
+  font-size: 18px;
+  color: #d9534f;
+}
+
+.header-actions .logout-button:hover {
+  background: #ffe5e1;
+}
+
+.header-actions .logout-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =================================
+   WELCOME
+================================= */
+
+.welcome-section {
+  margin-bottom: 25px;
+}
+
+.welcome-label,
+.section-label {
+  color: #78a66a;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin: 0 0 9px;
+}
+
+.welcome-section h1 {
+  font-size: clamp(25px, 4vw, 34px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin: 0 0 12px;
+  line-height: 1.3;
+}
+
+.welcome-section h1 span {
+  color: #78a66a;
+}
+
+.welcome-description {
+  color: #829087;
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 560px;
+  margin: 0;
+}
+
+/* =================================
+   SEARCH
+================================= */
+
+.search-section {
+  height: 52px;
+  background: white;
+  border: 1px solid #e7ece4;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 17px;
+  margin-bottom: 42px;
+  color: #91a095;
+}
+
+.search-section ion-icon {
+  font-size: 20px;
+}
+
+.search-section input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #173d2e;
+  font-size: 13px;
+}
+
+.search-section input::placeholder {
+  color: #aab5aa;
+}
+
+/* =================================
+   SECTION HEADING
+================================= */
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 19px;
+}
+
+.section-heading h2 {
+  font-size: 20px;
+  font-weight: 800;
+  margin: 0;
+  color: #173d2e;
+}
+
+/* =================================
+   STATISTICS
+================================= */
+
+.statistics-section {
+  margin-bottom: 42px;
+}
+
+.statistics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.stat-card {
+  background: white;
+  border: 1px solid #e9eee7;
+  border-radius: 17px;
+  padding: 21px;
+  min-width: 0;
+}
+
+.stat-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  margin-bottom: 17px;
+}
+
+.stat-icon.green {
+  background: #e8f3e5;
+  color: #4e8b45;
+}
+
+.stat-icon.orange {
+  background: #fff0df;
+  color: #d88c39;
+}
+
+.stat-icon.blue {
+  background: #e6effb;
+  color: #5487c5;
+}
+
+.stat-icon.purple {
+  background: #f0eafa;
+  color: #9270bd;
+}
+
+.stat-card p {
+  font-size: 12px;
+  color: #829087;
+  margin: 0 0 8px;
+}
+
+.stat-card h3 {
+  font-size: 27px;
+  font-weight: 800;
+  margin: 0 0 6px;
+  color: #173d2e;
+}
+
+.stat-card h3 small {
+  font-size: 13px;
+}
+
+.stat-card span {
+  font-size: 10px;
+  color: #a0aaa0;
+}
+
+/* =================================
+   MENU
+================================= */
+
+.menu-section {
+  margin-bottom: 42px;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.menu-card {
+  position: relative;
+  background: white;
+  border: 1px solid #e9eee7;
+  border-radius: 17px;
+  padding: 23px;
+  min-height: 190px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(23, 61, 46, 0.08);
+}
+
+.menu-icon {
+  width: 47px;
+  height: 47px;
+  border-radius: 14px;
+  background: #eaf3e7;
+  color: #4e8b45;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 23px;
+  margin-bottom: 18px;
+}
+
+.menu-card h3 {
+  font-size: 15px;
+  font-weight: 800;
+  margin: 0 0 9px;
+  color: #173d2e;
+}
+
+.menu-card p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #89958b;
+  margin: 0;
+  max-width: 250px;
+}
+
+.menu-arrow {
+  position: absolute;
+  right: 21px;
+  bottom: 22px;
+  color: #78a66a;
+  font-size: 19px;
+}
+
+/* =================================
+   ACTIVITY
+================================= */
+
+.activity-section {
+  margin-bottom: 40px;
+}
+
+.empty-activity {
+  background: white;
+  border: 1px solid #e9eee7;
+  border-radius: 17px;
+  padding: 35px 20px;
+  text-align: center;
+}
+
+.empty-icon {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: #eaf3e7;
+  color: #78a66a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 26px;
+  margin: 0 auto 14px;
+}
+
+.empty-activity h3 {
+  font-size: 15px;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+
+.empty-activity p {
+  color: #929e93;
+  font-size: 12px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+.dashboard-footer {
+  border-top: 1px solid #e4eae1;
+  padding-top: 20px;
+  text-align: center;
+}
+
+.dashboard-footer p {
+  color: #9aa69b;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+}
+
+/* =================================
+   TABLET
+================================= */
+
+@media (max-width: 900px) {
+  .dashboard-wrapper {
+    padding: 25px;
+  }
+
+  .statistics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 576px) {
+  .dashboard-wrapper {
+    padding: 22px 17px;
+  }
+
+  .top-header {
+    margin-bottom: 32px;
+  }
+
+  .brand-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .brand-text h2 {
+    font-size: 20px;
+  }
+
+  .header-actions {
+    gap: 7px;
+  }
+
+  .header-actions > button {
+    width: 38px;
+    height: 38px;
+  }
+
+  .welcome-section h1 {
+    font-size: 26px;
+  }
+
+  .welcome-description {
+    font-size: 12px;
+  }
+
+  .statistics-grid {
+    gap: 11px;
+  }
+
+  .stat-card {
+    padding: 16px;
+  }
+
+  .stat-card h3 {
+    font-size: 23px;
+  }
+
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-card {
+    min-height: 175px;
+  }
+
+  .section-heading h2 {
+    font-size: 18px;
+  }
+
+  /* PROFILE MOBILE */
+
+  .profile-menu {
+    width: 245px;
+    top: 50px;
+  }
+}
