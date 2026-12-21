@@ -1,0 +1,309 @@
+<ion-content [fullscreen]="true" class="analysis-content">
+  <div class="analysis-wrapper">
+
+    <!-- HEADER -->
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-icon">
+          <ion-icon name="leaf-outline"></ion-icon>
+        </div>
+        <div class="brand-text">
+          <h2>Idle<span>Land</span></h2>
+          <p>Discover. Map. Utilize.</p>
+        </div>
+      </div>
+
+      <button class="back-button" (click)="goBack()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+        <span>Kembali</span>
+      </button>
+    </header>
+
+    <!-- PAGE HEADING -->
+    <section class="page-heading">
+      <p class="section-label">LAND POTENTIAL ASSESSMENT</p>
+      <h1>Analisis <span>Potensi Lahan</span></h1>
+      <p class="heading-description">
+        Lakukan analisis karakteristik dan potensi pemanfaatan
+        pada setiap titik lokasi lahan yang telah terdaftar.
+      </p>
+    </section>
+
+    <!-- INTRO -->
+    <section class="intro-card">
+      <div class="intro-content">
+        <div class="intro-icon">
+          <ion-icon name="analytics-outline"></ion-icon>
+        </div>
+
+        <div>
+          <p class="intro-label">SPATIAL LAND ANALYSIS</p>
+          <h2>Analisis Setiap Titik Lahan</h2>
+          <p>
+            Pilih lokasi lahan untuk melihat karakteristik,
+            mengidentifikasi kondisi, dan memperoleh gambaran
+            alternatif pemanfaatan lahan.
+          </p>
+        </div>
+      </div>
+
+      <div class="intro-decoration">
+        <ion-icon name="leaf-outline"></ion-icon>
+      </div>
+    </section>
+
+    <!-- LOADING -->
+    <div class="state-card" *ngIf="isLoading">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Memuat data lahan...</p>
+    </div>
+
+    <!-- ERROR -->
+    <div class="state-card error-state" *ngIf="!isLoading && errorMessage">
+
+      <ion-icon name="alert-circle-outline"></ion-icon>
+      <h3>Data Gagal Dimuat</h3>
+      <p>{{ errorMessage }}</p>
+
+      <button class="retry-button" (click)="loadLandData()">
+        Coba Lagi
+      </button>
+    </div>
+
+    <ng-container *ngIf="!isLoading && !errorMessage">
+
+      <!-- SUMMARY -->
+      <section class="summary-section">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">OVERVIEW</p>
+            <h2>Ringkasan Data Lahan</h2>
+          </div>
+        </div>
+
+        <div class="summary-grid">
+
+          <div class="summary-card">
+            <div class="summary-icon">
+              <ion-icon name="layers-outline"></ion-icon>
+            </div>
+            <div>
+              <p>Total Lahan</p>
+              <h3>{{ totalLands }}</h3>
+              <span>Data terdaftar</span>
+            </div>
+          </div>
+
+          <div class="summary-card">
+            <div class="summary-icon">
+              <ion-icon name="analytics-outline"></ion-icon>
+            </div>
+            <div>
+              <p>Data Lengkap</p>
+              <h3>{{ readyForAnalysis }}</h3>
+              <span>Memiliki data dasar</span>
+            </div>
+          </div>
+
+          <div class="summary-card">
+            <div class="summary-icon high">
+              <ion-icon name="location-outline"></ion-icon>
+            </div>
+            <div>
+              <p>Lokasi Terpetakan</p>
+              <h3>{{ mappedLands }}</h3>
+              <span>Memiliki koordinat</span>
+            </div>
+          </div>
+
+          <div class="summary-card">
+            <div class="summary-icon">
+              <ion-icon name="clipboard-outline"></ion-icon>
+            </div>
+            <div>
+              <p>Belum Lengkap</p>
+              <h3>{{ totalLands - readyForAnalysis }}</h3>
+              <span>Perlu dilengkapi</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- DATA READINESS -->
+      <section class="content-card distribution-card">
+        <div class="card-heading">
+          <div>
+            <p class="section-label">DATA COMPLETENESS</p>
+            <h2>Kesiapan Data Lahan</h2>
+          </div>
+          <ion-icon name="pie-chart-outline"></ion-icon>
+        </div>
+
+        <div class="classification-list">
+
+          <div class="classification-item">
+            <div class="classification-info">
+              <div class="classification-name">
+                <span class="classification-dot high"></span>
+                <p>Data lengkap</p>
+              </div>
+              <strong>{{ readyForAnalysis }} lahan</strong>
+            </div>
+
+            <div class="progress-track">
+              <div class="progress-fill high" [style.width.%]="totalLands > 0
+                  ? (readyForAnalysis / totalLands) * 100
+                  : 0">
+              </div>
+            </div>
+
+            <span class="percentage">
+              {{ totalLands > 0
+              ? ((readyForAnalysis / totalLands) * 100 | number:'1.0-0')
+              : 0 }}%
+            </span>
+          </div>
+
+          <div class="classification-item">
+            <div class="classification-info">
+              <div class="classification-name">
+                <span class="classification-dot medium"></span>
+                <p>Data belum lengkap</p>
+              </div>
+              <strong>{{ totalLands - readyForAnalysis }} lahan</strong>
+            </div>
+
+            <div class="progress-track">
+              <div class="progress-fill medium" [style.width.%]="totalLands > 0
+                  ? ((totalLands - readyForAnalysis) / totalLands) * 100
+                  : 0">
+              </div>
+            </div>
+
+            <span class="percentage">
+              {{ totalLands > 0
+              ? (((totalLands - readyForAnalysis) / totalLands) * 100 | number:'1.0-0')
+              : 0 }}%
+            </span>
+          </div>
+
+          <p class="analysis-note">
+            Kelengkapan data dihitung berdasarkan ketersediaan
+            informasi luas dan kondisi lahan. Data lengkap merupakan
+            indikator awal, bukan berarti lahan sudah dianalisis.
+          </p>
+
+        </div>
+      </section>
+
+      <!-- LAND LIST -->
+      <section class="content-card result-section">
+
+        <div class="result-heading">
+          <div>
+            <p class="section-label">LAND DATABASE</p>
+            <h2>Pilih Lahan untuk Dianalisis</h2>
+            <p class="result-description">
+              Pilih salah satu lahan untuk melihat detail
+              dan melakukan analisis potensi pemanfaatannya.
+            </p>
+          </div>
+
+          <div class="result-icon">
+            <ion-icon name="document-text-outline"></ion-icon>
+          </div>
+        </div>
+
+        <!-- EMPTY STATE -->
+        <div class="empty-land" *ngIf="lands.length === 0">
+          <div class="empty-land-icon">
+            <ion-icon name="leaf-outline"></ion-icon>
+          </div>
+
+          <h3>Belum Ada Data Lahan</h3>
+
+          <p>
+            Tambahkan data lokasi lahan terlebih dahulu
+            agar dapat melakukan analisis potensi.
+          </p>
+        </div>
+
+        <!-- LAND TABLE -->
+        <div class="table-wrapper" *ngIf="lands.length > 0">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama Lahan</th>
+                <th>Luas</th>
+                <th>Kondisi</th>
+                <th>Koordinat</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr *ngFor="let land of lands">
+
+                <td>
+                  <div class="land-name">
+                    <span class="land-marker"></span>
+                    <strong>{{ land.name }}</strong>
+                  </div>
+                </td>
+
+                <td>
+                  {{ land.area | number:'1.0-2' }} m²
+                </td>
+
+                <td>
+                  {{ land.condition || 'Belum tersedia' }}
+                </td>
+
+                <td>
+                  <span *ngIf="land.latitude !== null && land.longitude !== null">
+                    {{ land.latitude | number:'1.4-6' }},
+                    {{ land.longitude | number:'1.4-6' }}
+                  </span>
+
+                  <span *ngIf="land.latitude === null || land.longitude === null">
+                    Belum tersedia
+                  </span>
+                </td>
+
+                <td>
+                  <button class="analyze-button" (click)="analyzeLand(land)" [disabled]="!land.id">
+
+                    <ion-icon name="analytics-outline"></ion-icon>
+                    <span>Analisis Lahan</span>
+
+                  </button>
+                </td>
+
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- INFORMATION -->
+        <div class="sample-note">
+          <ion-icon name="information-circle-outline"></ion-icon>
+          <p>
+            Analisis dilakukan secara individual berdasarkan
+            karakteristik dan informasi setiap lokasi lahan.
+            Hasil analisis akan disimpan sesuai dengan titik
+            lokasi yang dipilih.
+          </p>
+        </div>
+
+      </section>
+
+    </ng-container>
+
+    <!-- FOOTER -->
+    <footer class="page-footer">
+      <p>© 2026 IdleLand. Land Mapping & Spatial Analysis.</p>
+    </footer>
+
+  </div>
+</ion-content>

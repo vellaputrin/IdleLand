@@ -1,4 +1,3 @@
-
 <ion-content [fullscreen]="true" class="dashboard-content">
   <div class="dashboard-wrapper">
 
@@ -124,11 +123,7 @@
       <div class="menu-grid">
 
         <!-- PETA LAHAN -->
-        <div
-          class="menu-card"
-          [routerLink]="['/peta-lahan']"
-          style="cursor: pointer;"
-        >
+        <div class="menu-card" [routerLink]="['/peta-lahan']" style="cursor: pointer;">
           <div class="menu-icon">
             <ion-icon name="map-outline"></ion-icon>
           </div>
@@ -138,11 +133,7 @@
         </div>
 
         <!-- DATA LAHAN -->
-        <div
-          class="menu-card"
-          [routerLink]="['/data-lahan']"
-          style="cursor: pointer;"
-        >
+        <div class="menu-card" [routerLink]="['/data-lahan']" style="cursor: pointer;">
           <div class="menu-icon">
             <ion-icon name="layers-outline"></ion-icon>
           </div>
@@ -152,7 +143,7 @@
         </div>
 
         <!-- ANALISIS POTENSI -->
-        <div class="menu-card">
+        <div class="menu-card" [routerLink]="['/analisis-potensi']" style="cursor: pointer;">
           <div class="menu-icon">
             <ion-icon name="analytics-outline"></ion-icon>
           </div>
@@ -180,10 +171,7 @@
         <p>Sedang mengambil informasi terbaru.</p>
       </div>
 
-      <div
-        class="empty-activity"
-        *ngIf="!isLoadingData && recentActivities.length === 0"
-      >
+      <div class="empty-activity" *ngIf="!isLoadingData && recentActivities.length === 0">
         <div class="empty-icon">
           <ion-icon name="leaf-outline"></ion-icon>
         </div>
@@ -191,22 +179,13 @@
         <p>Aktivitas pengelolaan data lahan akan muncul di sini.</p>
       </div>
 
-      <div
-        class="activity-list"
-        *ngIf="!isLoadingData && recentActivities.length > 0"
-      >
-        <div
-          class="activity-item"
-          *ngFor="let activity of recentActivities"
-          [routerLink]="['/detail-lahan', activity.id]"
-          style="cursor: pointer;"
-        >
+      <div class="activity-list" *ngIf="!isLoadingData && recentActivities.length > 0">
+        <div class="activity-item" *ngFor="let activity of recentActivities"
+          [routerLink]="['/detail-lahan', activity.id]" style="cursor: pointer;">
           <div class="activity-icon">
-            <ion-icon
-              [name]="activity.action === 'Data lahan diperbarui'
+            <ion-icon [name]="activity.action === 'Data lahan diperbarui'
                 ? 'create-outline'
-                : 'add-circle-outline'"
-            ></ion-icon>
+                : 'add-circle-outline'"></ion-icon>
           </div>
 
           <div class="activity-information">
@@ -218,10 +197,7 @@
             </span>
           </div>
 
-          <ion-icon
-            name="arrow-forward-outline"
-            class="activity-arrow"
-          ></ion-icon>
+          <ion-icon name="arrow-forward-outline" class="activity-arrow"></ion-icon>
         </div>
       </div>
 
