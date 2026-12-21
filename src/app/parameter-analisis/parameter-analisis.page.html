@@ -1,0 +1,163 @@
+<ion-content [fullscreen]="true" class="analysis-content">
+
+  <div class="page-container">
+
+    <div class="top-header">
+      <button class="back-button" (click)="historyBack()">
+        <span>←</span>
+      </button>
+
+      <div class="brand">
+        <div class="brand-icon">🌿</div>
+        <div>
+          <h2>IdleLand</h2>
+          <p>Discover. Map. Utilize.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-heading">
+      <span class="eyebrow">SPATIAL ANALYSIS</span>
+      <h1>Parameter Analisis</h1>
+      <p>Lengkapi informasi kondisi sekitar lahan untuk memperoleh alternatif pemanfaatan.</p>
+    </div>
+
+    <div class="loading-state" *ngIf="isLoading">
+      Memuat data lahan...
+    </div>
+
+    <div class="error-state" *ngIf="!isLoading && errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <ng-container *ngIf="!isLoading && land">
+
+      <div class="land-card">
+        <div class="card-label">LAHAN YANG DIANALISIS</div>
+        <h3>{{ land.name }}</h3>
+        <p>{{ land.address }}</p>
+
+        <div class="land-info">
+          <div>
+            <span>Luas lahan</span>
+            <strong>{{ land.area | number }} m²</strong>
+          </div>
+          <div>
+            <span>Kondisi lahan</span>
+            <strong>{{ land.condition }}</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <span class="section-number">01</span>
+        <div>
+          <h3>Parameter Pendukung</h3>
+          <p>Isi berdasarkan pengamatan kondisi lokasi.</p>
+        </div>
+      </div>
+
+      <div class="form-card">
+
+        <div class="form-group">
+          <label>Aksesibilitas</label>
+          <p>Bagaimana kemudahan akses menuju lokasi lahan?</p>
+          <select [(ngModel)]="aksesibilitas">
+            <option value="Mudah">Mudah</option>
+            <option value="Sedang">Sedang</option>
+            <option value="Sulit">Sulit</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Penggunaan Lahan Sekitar</label>
+          <p>Bagaimana karakteristik penggunaan lahan di sekitar lokasi?</p>
+          <select [(ngModel)]="penggunaanSekitar">
+            <option value="Permukiman">Permukiman</option>
+            <option value="Pertanian">Pertanian</option>
+            <option value="Perdagangan">Perdagangan</option>
+            <option value="Fasilitas Umum">Fasilitas Umum</option>
+            <option value="Lahan Terbuka">Lahan Terbuka</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Kondisi Drainase</label>
+          <p>Bagaimana kondisi saluran pembuangan air di sekitar lahan?</p>
+          <select [(ngModel)]="drainase">
+            <option value="Baik">Baik</option>
+            <option value="Sedang">Sedang</option>
+            <option value="Buruk">Buruk</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Kondisi Lingkungan</label>
+          <p>Bagaimana kondisi lingkungan di sekitar lahan?</p>
+          <select [(ngModel)]="lingkungan">
+            <option value="Baik">Baik</option>
+            <option value="Sedang">Sedang</option>
+            <option value="Buruk">Buruk</option>
+          </select>
+        </div>
+
+        <button class="analyze-button" (click)="hitungAnalisis()">
+          Hitung Analisis
+          <span>→</span>
+        </button>
+
+      </div>
+
+      <div class="result-section" *ngIf="isAnalyzed">
+
+        <div class="section-heading">
+          <span class="section-number">02</span>
+          <div>
+            <h3>Hasil Analisis</h3>
+            <p>Alternatif pemanfaatan berdasarkan parameter yang dimasukkan.</p>
+          </div>
+        </div>
+
+        <div class="conclusion-card">
+          <span>REKOMENDASI UTAMA</span>
+          <h3>{{ hasilAnalisis[0].nama }}</h3>
+          <p>{{ kesimpulan }}</p>
+        </div>
+
+        <div class="recommendation-card">
+          <h3>Alternatif Pemanfaatan</h3>
+
+          <div class="result-item" *ngFor="let item of hasilAnalisis; let i = index">
+            <div class="result-top">
+              <div>
+                <span class="rank">ALTERNATIF {{ i + 1 }}</span>
+                <h4>{{ item.nama }}</h4>
+              </div>
+              <strong>{{ item.skor }}%</strong>
+            </div>
+
+            <div class="score-track">
+              <div class="score-fill" [style.width.%]="item.skor"></div>
+            </div>
+
+            <p>{{ item.alasan }}</p>
+          </div>
+        </div>
+
+        <div class="consideration-card">
+          <h3>Catatan dan Pertimbangan</h3>
+          <p>{{ pertimbangan }}</p>
+        </div>
+
+        <p class="disclaimer">
+          Hasil merupakan simulasi penilaian awal berbasis aturan sederhana,
+          bukan penetapan kesesuaian lahan secara resmi.
+        </p>
+
+      </div>
+
+    </ng-container>
+
+  </div>
+
+</ion-content>

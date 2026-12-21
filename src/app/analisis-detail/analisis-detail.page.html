@@ -1,13 +1,179 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>analisis-detail</ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content [fullscreen]="true" class="analysis-content">
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">analisis-detail</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <div class="page-container">
+
+    <!-- Header -->
+    <div class="top-header">
+      <button class="back-button" (click)="goBack()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </button>
+
+      <div class="brand">
+        <div class="brand-icon">
+          <ion-icon name="leaf-outline"></ion-icon>
+        </div>
+
+        <div class="brand-text">
+          <h2>IdleLand</h2>
+          <p>Discover. Map. Utilize.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Judul halaman -->
+    <div class="page-heading">
+      <span class="section-label">ANALISIS LAHAN</span>
+      <h1>Analisis Potensi Lahan</h1>
+      <p>
+        Informasi dan gambaran awal potensi pemanfaatan
+        berdasarkan karakteristik lahan yang dipilih.
+      </p>
+    </div>
+
+    <!-- Loading -->
+    <div class="state-container" *ngIf="isLoading">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Memuat data lahan...</p>
+    </div>
+
+    <!-- Error -->
+    <div class="state-container error-state" *ngIf="!isLoading && errorMessage">
+      <ion-icon name="alert-circle-outline"></ion-icon>
+      <h3>Data Tidak Ditemukan</h3>
+      <p>{{ errorMessage }}</p>
+
+      <button class="retry-button" (click)="retryLoad()">
+        <ion-icon name="refresh-outline"></ion-icon>
+        Coba Lagi
+      </button>
+    </div>
+
+    <!-- Konten utama -->
+    <ng-container *ngIf="!isLoading && land">
+
+      <!-- Identitas lahan -->
+      <div class="land-profile">
+        <div class="profile-heading">
+          <div>
+            <span class="section-label">OBJEK ANALISIS</span>
+            <h2>{{ land.name }}</h2>
+          </div>
+
+          <div class="profile-icon">
+            <ion-icon name="layers-outline"></ion-icon>
+          </div>
+        </div>
+
+        <div class="land-address">
+          <ion-icon name="location-outline"></ion-icon>
+          <span>{{ land.address || 'Alamat belum tersedia' }}</span>
+        </div>
+
+        <div class="profile-divider"></div>
+
+        <div class="land-information">
+          <div class="information-item">
+            <span>Luas Lahan</span>
+            <strong>{{ land.area | number:'1.0-2' }} m²</strong>
+          </div>
+
+          <div class="information-item">
+            <span>Kondisi Lahan</span>
+            <strong>{{ land.condition || 'Belum diisi' }}</strong>
+          </div>
+
+          <div class="information-item">
+            <span>Koordinat</span>
+            <strong>
+              <ng-container *ngIf="land.latitude !== null && land.longitude !== null">
+                {{ land.latitude }}, {{ land.longitude }}
+              </ng-container>
+              <ng-container *ngIf="land.latitude === null || land.longitude === null">
+                Belum tersedia
+              </ng-container>
+            </strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deskripsi lahan -->
+      <div class="content-card">
+        <div class="card-heading">
+          <div class="heading-icon">
+            <ion-icon name="information-circle-outline"></ion-icon>
+          </div>
+
+          <div>
+            <h3>Deskripsi Lahan</h3>
+            <p>Informasi karakteristik objek analisis</p>
+          </div>
+        </div>
+
+        <p class="description-text">
+          {{ land.description || 'Belum terdapat deskripsi tambahan mengenai lahan ini.' }}
+        </p>
+      </div>
+
+      <!-- Hasil analisis -->
+      <div class="content-card analysis-card">
+        <div class="card-heading">
+          <div class="heading-icon">
+            <ion-icon name="analytics-outline"></ion-icon>
+          </div>
+
+          <div>
+            <h3>Hasil Analisis Deskriptif</h3>
+            <p>Gambaran awal berdasarkan data lahan</p>
+          </div>
+        </div>
+
+        <div class="analysis-placeholder">
+          <ion-icon name="clipboard-outline"></ion-icon>
+          <h4>Analisis Belum Tersedia</h4>
+          <p>
+            Data lahan telah berhasil dimuat. Tahap berikutnya
+            adalah menyusun interpretasi karakteristik lahan
+            dan alternatif pemanfaatannya.
+          </p>
+        </div>
+      </div>
+
+      <!-- Rekomendasi -->
+      <div class="content-card">
+        <div class="card-heading">
+          <div class="heading-icon">
+            <ion-icon name="leaf-outline"></ion-icon>
+          </div>
+
+          <div>
+            <h3>Alternatif Pemanfaatan</h3>
+            <p>Potensi penggunaan lahan yang dapat dipertimbangkan</p>
+          </div>
+        </div>
+
+        <div class="recommendation-placeholder">
+          Rekomendasi akan ditampilkan setelah proses analisis
+          deskriptif dikembangkan.
+        </div>
+      </div>
+
+      <!-- Pertimbangan -->
+      <div class="note-card">
+        <ion-icon name="information-circle-outline"></ion-icon>
+
+        <div>
+          <h4>Catatan Analisis</h4>
+          <p>
+            Hasil analisis merupakan gambaran awal berdasarkan
+            informasi yang tersedia. Penentuan pemanfaatan lahan
+            tetap perlu mempertimbangkan aksesibilitas, penggunaan
+            lahan sekitar, ketentuan tata ruang, dan kondisi lingkungan.
+          </p>
+        </div>
+      </div>
+
+    </ng-container>
+
+  </div>
+
 </ion-content>

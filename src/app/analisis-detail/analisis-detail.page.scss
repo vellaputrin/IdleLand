@@ -1,0 +1,422 @@
+.analysis-content {
+  --background: #f5f8f2;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.page-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 45px 50px;
+  color: #173d2e;
+}
+
+/* Header */
+.top-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 38px;
+}
+
+.back-button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #dce8dc;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #245c40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.back-button:hover {
+  background: #eaf2e9;
+}
+
+.back-button ion-icon {
+  font-size: 21px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.brand-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: #e2efdf;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #32734b;
+}
+
+.brand-icon ion-icon {
+  font-size: 23px;
+}
+
+.brand-text h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: #173d2e;
+}
+
+.brand-text p {
+  margin: 3px 0 0;
+  font-size: 11px;
+  color: #829487;
+  font-weight: 500;
+}
+
+/* Judul halaman */
+.page-heading {
+  margin-bottom: 30px;
+}
+
+.section-label {
+  display: inline-block;
+  color: #6b986e;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+
+.page-heading h1 {
+  margin: 0;
+  font-size: 29px;
+  font-weight: 800;
+  color: #173d2e;
+  letter-spacing: -0.8px;
+}
+
+.page-heading p {
+  margin: 10px 0 0;
+  max-width: 650px;
+  color: #819087;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Loading dan error */
+.state-container {
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  background: #ffffff;
+  border: 1px solid #e8eee6;
+  border-radius: 18px;
+  padding: 30px;
+}
+
+.state-container ion-spinner {
+  width: 35px;
+  height: 35px;
+  color: #43875a;
+}
+
+.state-container p {
+  color: #849187;
+  font-size: 13px;
+  margin: 0;
+}
+
+.error-state>ion-icon {
+  font-size: 38px;
+  color: #d58a65;
+}
+
+.error-state h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: #173d2e;
+}
+
+.retry-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  border-radius: 10px;
+  background: #36794d;
+  color: #ffffff;
+  padding: 11px 17px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Profil lahan */
+.land-profile {
+  background: linear-gradient(135deg, #ffffff 0%, #f0f7ee 100%);
+  border: 1px solid #e2ecdf;
+  border-radius: 20px;
+  padding: 26px 28px;
+  margin-bottom: 20px;
+  box-shadow: 0 5px 20px rgba(36, 76, 46, 0.035);
+}
+
+.profile-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.profile-heading h2 {
+  margin: 0;
+  color: #173d2e;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.profile-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  background: #e0eedf;
+  color: #36794d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-icon ion-icon {
+  font-size: 25px;
+}
+
+.land-address {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+  color: #7d8d80;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.land-address ion-icon {
+  flex-shrink: 0;
+  color: #579267;
+  font-size: 16px;
+  margin-top: 1px;
+}
+
+.profile-divider {
+  height: 1px;
+  background: #e5ede3;
+  margin: 23px 0;
+}
+
+.land-information {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.information-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.information-item span {
+  color: #89978b;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.information-item strong {
+  color: #28583a;
+  font-size: 13px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+/* Card konten */
+.content-card {
+  background: #ffffff;
+  border: 1px solid #e8eee6;
+  border-radius: 18px;
+  padding: 25px 27px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 18px rgba(36, 76, 46, 0.025);
+}
+
+.card-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 21px;
+}
+
+.heading-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  background: #edf5eb;
+  color: #428052;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.heading-icon ion-icon {
+  font-size: 22px;
+}
+
+.card-heading h3 {
+  margin: 0;
+  color: #214c34;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.card-heading p {
+  margin: 5px 0 0;
+  color: #98a398;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.description-text {
+  margin: 0;
+  color: #718074;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Placeholder analisis */
+.analysis-placeholder {
+  background: #f7faf5;
+  border: 1px dashed #d6e4d3;
+  border-radius: 14px;
+  padding: 30px 22px;
+  text-align: center;
+}
+
+.analysis-placeholder>ion-icon {
+  font-size: 34px;
+  color: #79a781;
+  margin-bottom: 10px;
+}
+
+.analysis-placeholder h4 {
+  margin: 0 0 9px;
+  color: #315d3d;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.analysis-placeholder p {
+  max-width: 500px;
+  margin: 0 auto;
+  color: #879589;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Rekomendasi */
+.recommendation-placeholder {
+  background: #f7faf5;
+  border-radius: 12px;
+  padding: 18px;
+  color: #849187;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Catatan */
+.note-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 20px 22px;
+  background: #edf5eb;
+  border: 1px solid #deebdb;
+  border-radius: 15px;
+  margin-top: 5px;
+}
+
+.note-card>ion-icon {
+  flex-shrink: 0;
+  color: #54845c;
+  font-size: 21px;
+  margin-top: 1px;
+}
+
+.note-card h4 {
+  margin: 0 0 7px;
+  color: #315d3d;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.note-card p {
+  margin: 0;
+  color: #758878;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .page-container {
+    padding: 22px 18px 35px;
+  }
+
+  .top-header {
+    margin-bottom: 30px;
+  }
+
+  .page-heading h1 {
+    font-size: 24px;
+  }
+
+  .land-profile {
+    padding: 22px 20px;
+  }
+
+  .profile-heading h2 {
+    font-size: 20px;
+  }
+
+  .land-information {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .content-card {
+    padding: 21px 19px;
+  }
+}
+
+@media (max-width: 420px) {
+  .page-heading h1 {
+    font-size: 21px;
+  }
+
+  .profile-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .card-heading h3 {
+    font-size: 14px;
+  }
+}

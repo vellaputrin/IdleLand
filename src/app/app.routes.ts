@@ -1,3 +1,4 @@
+
 import type { Routes } from '@angular/router';
 
 import { authGuard } from './core/auth.guard';
@@ -55,6 +56,11 @@ export const routes: Routes = [
     loadComponent: () => import('./analisis-potensi/analisis-potensi.page').then((m) => m.AnalisisPotensiPage),
   },
   {
+    path: 'parameter-analisis/:id',
+    canActivate: [authGuard],
+    loadComponent: () => import('./parameter-analisis/parameter-analisis.page').then((m) => m.ParameterAnalisisPage),
+  },
+  {
     path: '',
     redirectTo: 'home',
     pathMatch: 'full',
@@ -62,9 +68,5 @@ export const routes: Routes = [
   {
     path: '**',
     redirectTo: 'home',
-  },
-  {
-    path: 'analisis-detail',
-    loadComponent: () => import('./analisis-detail/analisis-detail.page').then((m) => m.AnalisisDetailPage),
   },
 ];

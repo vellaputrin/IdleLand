@@ -44,10 +44,6 @@ import { LandService, Land } from '../core/land.service';
 })
 export class AnalisisPotensiPage implements OnInit {
 
-  // =================================
-  // DATA LAHAN FIREBASE
-  // =================================
-
   lands: Land[] = [];
 
   totalLands = 0;
@@ -62,7 +58,6 @@ export class AnalisisPotensiPage implements OnInit {
     private landService: LandService,
     private cdr: ChangeDetectorRef
   ) {
-
     addIcons({
       leafOutline,
       arrowBackOutline,
@@ -75,30 +70,22 @@ export class AnalisisPotensiPage implements OnInit {
       clipboardOutline,
       documentTextOutline
     });
-
   }
 
   ngOnInit() {
     this.loadLandData();
   }
 
-  // =================================
-  // LOAD DATA DARI FIREBASE
-  // =================================
-
+  // Memuat data lahan dari Firebase
   async loadLandData() {
-
     this.isLoading = true;
     this.errorMessage = '';
 
     try {
-
       this.lands = await this.landService.getLands();
 
-      // TOTAL SELURUH LAHAN
       this.totalLands = this.lands.length;
 
-      // LAHAN YANG MEMILIKI KOORDINAT
       this.mappedLands = this.lands.filter(land =>
         land.latitude !== null &&
         land.longitude !== null &&
@@ -106,50 +93,36 @@ export class AnalisisPotensiPage implements OnInit {
         Number.isFinite(Number(land.longitude))
       ).length;
 
-      // LAHAN YANG MEMILIKI DATA DASAR
       this.readyForAnalysis = this.lands.filter(land =>
         Number(land.area) > 0 &&
         !!land.condition
       ).length;
 
     } catch (error) {
-
       console.error('Gagal mengambil data lahan:', error);
-
       this.errorMessage =
         'Data lahan gagal dimuat. Silakan coba kembali.';
 
     } finally {
-
       this.isLoading = false;
       this.cdr.detectChanges();
-
     }
-
   }
 
-  // =================================
-  // MENUJU ANALISIS PER LAHAN
-  // =================================
-
+  // Membuka halaman parameter analisis
   analyzeLand(land: Land) {
-
     if (!land.id) {
       console.error('ID lahan tidak ditemukan.');
       return;
     }
 
     this.router.navigate([
-      '/analisis-potensi',
+      '/parameter-analisis',
       land.id
     ]);
-
   }
 
-  // =================================
-  // KEMBALI KE DASHBOARD
-  // =================================
-
+  // Kembali ke dashboard
   goBack() {
     this.router.navigate(['/dashboard']);
   }
