@@ -256,7 +256,7 @@ digunakan pada implementasi aplikasi.
   Splash Screen                               Login
   ----------------------------------- -------------------------------------
   ![Halaman                           ![Halaman
-  Splash Screen](screenshots/Splash-Screen.png)       Login](screenshots/Halaman-Login.png)
+  Splash Screen](screenshots/SplashScreen.png) Login](screenshots/Halaman-Login.png)
 
   -------------------------------------------------------------------------
 
@@ -272,16 +272,12 @@ digunakan pada implementasi aplikasi.
 ### C. Pengelolaan Data Lahan dan Peta
 
   ---------------------------------------------------------------------------
-  Data Lahan                           Tambah Lahan
+  Data Lahan                           Peta Interaktif
   ------------------------------------ --------------------------------------
-  ![Data                               ![Tambah
-  Lahan](screenshots/Data-Lahan.png)   Lahan](screenshots/tambah-lahan.png)
+  ![Data                               ![Peta Interaktif](screenshots/Peta-Interaktif.png)
+  Lahan](screenshots/Data-Lahan.png)
 
   ---------------------------------------------------------------------------
-
-  Peta Interaktif
-  -----------------------------------------------
-  ![Peta Interaktif](screenshots/Peta-Interaktif.png)
 
 ### D. Analisis Potensi
 
