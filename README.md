@@ -1,6 +1,6 @@
 # IdleLand
 
-### Discover. Map. Utilize.
+![Banner IdleLand](screenshots/banner.png)
 
 **IdleLand** merupakan aplikasi WebGIS untuk memetakan persebaran lahan
 yang terindikasi tidak termanfaatkan serta memberikan gambaran
@@ -115,41 +115,17 @@ hasil uji kesesuaian lahan yang tervalidasi.
 
 ## Komponen Pembangun Produk
 
-  -----------------------------------------------------------------------
-  Komponen                Teknologi               Fungsi
-  ----------------------- ----------------------- -----------------------
-  Framework aplikasi      Ionic Framework         Membangun antarmuka
-                                                  aplikasi berbasis web.
-
-  Framework antarmuka     Angular                 Mengatur komponen,
-                                                  halaman, navigasi, dan
-                                                  alur aplikasi.
-
-  Bahasa pemrograman      TypeScript              Mengembangkan logika
-                                                  dan fungsionalitas
-                                                  aplikasi.
-
-  Struktur halaman        HTML                    Menyusun elemen dan
-                                                  struktur antarmuka.
-
-  Pengaturan tampilan     SCSS                    Mengatur tata letak,
-                                                  warna, tipografi, dan
-                                                  responsivitas tampilan.
-
-  Pemetaan                Leaflet                 Menampilkan peta
-                                                  interaktif dan lokasi
-                                                  lahan.
-
-  Autentikasi             Firebase Authentication Mengelola proses
-                                                  registrasi dan login
-                                                  pengguna.
-
-  Basis data              Firebase Realtime       Menyimpan dan mengambil
-                          Database                data lahan pengguna.
-
-  Ikon antarmuka          Ionicons                Menyediakan ikon pada
-                                                  elemen antarmuka
-                                                  aplikasi.
+| Komponen | Teknologi dan versi di project | Fungsi |
+| --- | --- | --- |
+| Antarmuka | Ionic Framework, `@ionic/angular` 9 | Komponen UI yang nyaman di perangkat seluler. |
+| Aplikasi web | Angular 22 dan TypeScript 6 | Halaman, routing, komponen, layanan, dan logika aplikasi. |
+| Tampilan | HTML template Angular dan SCSS | Struktur halaman, warna, tipografi, dan tata letak responsif. |
+| Peta interaktif | Leaflet 1.9 | Menampilkan peta, marker, dan popup lokasi lahan. |
+| Peta dasar | OpenStreetMap | Menyediakan *tile* peta jalan. |
+| Lokasi perangkat | Geolocation API | Mengambil koordinat lahan dari posisi perangkat. |
+| Autentikasi | Firebase Authentication (Firebase SDK 13) | Registrasi, login, dan reset password. |
+| Basis data | Firebase Realtime Database (Firebase SDK 13) | Menyimpan profil pengguna dan data lahan. |
+| Ikon | Ionicons 8 | Ikon pada elemen antarmuka. |
   -----------------------------------------------------------------------
 
 ------------------------------------------------------------------------
@@ -250,58 +226,41 @@ digunakan pada implementasi aplikasi.
 ------------------------------------------------------------------------
 
 ## Tangkapan Layar
+
 ### A. Halaman Autentikasi
 
-  -------------------------------------------------------------------------
-  Splash Screen                               Login
-  ----------------------------------- -------------------------------------
-  ![Halaman                           ![Halaman
-  Splash Screen](screenshots/SplashScreen.png) Login](screenshots/Halaman-Login.png)
+| Splash Screen | Login |
+| :---: | :---: |
+| <img src="screenshots/SplashScreen.png" alt="Splash Screen" width="250"> | <img src="screenshots/Halaman-Login.png" alt="Halaman Login" width="250"> |
 
-  -------------------------------------------------------------------------
+### B. Dashboard
 
-### B. Halaman Utama
+| Ringkasan Data | Jelajahi Fitur |
+| :---: | :---: |
+| <img src="screenshots/Dashboard.png" alt="Ringkasan data" width="250"> | <img src="screenshots/Dashboard2.png" alt="Menu fitur" width="250"> |
 
-  ------------------------------------------------------------------------------
-  Dashboard                                 Peta Lahan
-  ----------------------------------------- ------------------------------------
-  ![Dashboard](screenshots/Dashboard.png)   ![Dashboard](screenshots/Dashboard2.png)
+### C. Data Lahan dan Peta
 
-  ------------------------------------------------------------------------------
-
-### C. Pengelolaan Data Lahan dan Peta
-
-  ---------------------------------------------------------------------------
-  Data Lahan                           Peta Interaktif
-  ------------------------------------ --------------------------------------
-  ![Data                               ![Peta Interaktif](screenshots/Peta-Interaktif.png)
-  Lahan](screenshots/Data-Lahan.png)
-
-  ---------------------------------------------------------------------------
+| Data Lahan | Peta Interaktif |
+| :---: | :---: |
+| <img src="screenshots/Data-Lahan.png" alt="Data Lahan" width="250"> | <img src="screenshots/Peta-Interaktif.png" alt="Peta Interaktif" width="250"> |
 
 ### D. Analisis Potensi
 
-  -----------------------------------------------------------------------------------------
-  Parameter Analisis                            Hasil Analisis
-  --------------------------------------------- -------------------------------------------
-  ![Parameter                                   ![Hasil
-  Analisis](screenshots/Parameter-Analisis.png)   Analisis](screenshots/Hasil-Analisis.png)
-
-  -----------------------------------------------------------------------------------------
-  Analisis Potensi Lahan
-    -----------------------------------------------
-    ![Analisis Potensi Lahan](screenshots/Analisis-Potensi-Lahan.png)
+| Daftar Analisis | Parameter Analisis | Hasil Analisis |
+| :---: | :---: | :---: |
+| <img src="screenshots/Analisis-Potensi-Lahan.png" alt="Analisis Potensi Lahan" width="250"> | <img src="screenshots/Parameter-Analisis.png" alt="Parameter Analisis" width="250"> | <img src="screenshots/Hasil-Analisis.png" alt="Hasil Analisis" width="250"> |
 
 ------------------------------------------------------------------------
 
 ## Identitas Pengembang
 
-  Keterangan      Identitas
-  --------------- -------------------------
-  Nama            \[Vella Putri Nusantari\]
-  NIM             \[24/545666/SV/25726\]
-  Program Studi   \[Sistem Informasi Geografis\]
-  Universitas     Universitas Gadjah Mada
+| Keterangan | Identitas |
+| --- | --- |
+| Nama | Vella Putri Nusantari |
+| NIM | 24/545666/SV/25726 |
+| Program Studi | Sistem Informasi Geografis |
+| Universitas | Universitas Gadjah Mada |
 
 ------------------------------------------------------------------------
 
@@ -314,13 +273,6 @@ berikut:
 
 ------------------------------------------------------------------------
 
-## Website Aplikasi
-
-Aplikasi IdleLand dikembangkan sebagai aplikasi berbasis web.
-
-**Tautan aplikasi:** \[Tambahkan URL deployment jika aplikasi sudah
-dipublikasikan\]
+**Tautan aplikasi:** <https://idleland-jogja.web.app>
 
 ------------------------------------------------------------------------
-
-*IdleLand --- Discover. Map. Utilize.*
