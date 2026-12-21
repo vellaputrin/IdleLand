@@ -1,18 +1,10 @@
+/* IDLELAND - GLOBAL STYLES */
 
-/*
- * IDLELAND - GLOBAL STYLES
- */
-
-/* =========================================
-   FONT IMPORT
-========================================= */
-
+/* Font */
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import "leaflet/dist/leaflet.css";
 
-/* =========================================
-   CORE IONIC
-========================================= */
-
+/* Ionic Core */
 @import "@ionic/angular/css/core.css";
 @import "@ionic/angular/css/normalize.css";
 @import "@ionic/angular/css/structure.css";
@@ -27,10 +19,7 @@
 
 @import "@ionic/angular/css/palettes/dark.system.css";
 
-/* =========================================
-   GLOBAL FONT - PLUS JAKARTA SANS
-========================================= */
-
+/* Global Font */
 :root {
   --ion-font-family: 'Plus Jakarta Sans', sans-serif;
   --ion-default-font: 'Plus Jakarta Sans', sans-serif;
@@ -50,10 +39,7 @@ select {
   font-family: 'Plus Jakarta Sans', sans-serif !important;
 }
 
-/* =========================================
-   IDLELAND CUSTOM ALERT
-========================================= */
-
+/* IdleLand Custom Alert */
 ion-alert.idleland-confirm-alert {
   --backdrop-opacity: 0.5;
   --background: #ffffff;
@@ -107,13 +93,13 @@ ion-alert.idleland-confirm-alert::part(button) {
   letter-spacing: 0;
 }
 
-/* TOMBOL BATAL */
+/* Tombol Batal */
 ion-alert.idleland-confirm-alert::part(button):first-child {
   background: #edf3e9;
   color: #54705d;
 }
 
-/* TOMBOL LOGOUT */
+/* Tombol Logout */
 ion-alert.idleland-confirm-alert::part(button):last-child {
   background: #173d2e;
   color: #ffffff;

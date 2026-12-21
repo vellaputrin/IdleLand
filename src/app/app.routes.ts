@@ -26,6 +26,11 @@ export const routes: Routes = [
     loadComponent: () => import('./dashboard/dashboard.page').then((m) => m.DashboardPage),
   },
   {
+    path: 'peta-lahan',
+    canActivate: [authGuard],
+    loadComponent: () => import('./peta-lahan/peta-lahan.page').then((m) => m.PetaLahanPage),
+  },
+  {
     path: 'data-lahan',
     canActivate: [authGuard],
     loadComponent: () => import('./data-lahan/data-lahan.page').then((m) => m.DataLahanPage),

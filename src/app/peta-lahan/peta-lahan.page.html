@@ -1,0 +1,88 @@
+
+<ion-content [fullscreen]="true" class="map-content">
+  <div class="map-wrapper">
+
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-icon">
+          <ion-icon name="leaf-outline"></ion-icon>
+        </div>
+
+        <div class="brand-text">
+          <h2>Idle<span>Land</span></h2>
+          <p>Discover. Map. Utilize.</p>
+        </div>
+      </div>
+
+      <button class="back-button" (click)="goBack()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+        <span>Kembali</span>
+      </button>
+    </header>
+
+    <section class="page-heading">
+      <p class="section-label">SPATIAL EXPLORATION</p>
+      <h1>Peta <span>Persebaran Lahan</span></h1>
+      <p class="heading-description">
+        Jelajahi persebaran lokasi lahan dan temukan potensi
+        pemanfaatannya melalui peta interaktif IdleLand.
+      </p>
+    </section>
+
+    <section class="map-information">
+      <div class="information-card">
+        <div class="information-icon">
+          <ion-icon name="location-outline"></ion-icon>
+        </div>
+
+        <div>
+          <p>Total Lokasi</p>
+          <h3>{{ totalLocations }}</h3>
+        </div>
+      </div>
+
+      <div class="information-card">
+        <div class="information-icon mapped">
+          <ion-icon name="map-outline"></ion-icon>
+        </div>
+
+        <div>
+          <p>Lokasi Terpetakan</p>
+          <h3>{{ totalMapped }}</h3>
+        </div>
+      </div>
+    </section>
+
+    <section class="map-section">
+      <div class="map-section-header">
+        <div>
+          <p class="section-label">INTERACTIVE MAP</p>
+          <h2>Peta Lokasi Lahan</h2>
+        </div>
+
+        <div class="map-status">
+          <span></span>
+          OpenStreetMap
+        </div>
+      </div>
+
+      <div class="map-container">
+        <div id="map"></div>
+      </div>
+
+      <div class="map-legend">
+        <div class="legend-item">
+          <span class="legend-marker"></span>
+          <p>Lokasi Lahan</p>
+        </div>
+
+        <p class="map-source">© OpenStreetMap contributors</p>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <p>© 2026 IdleLand. Land Mapping & Spatial Analysis.</p>
+    </footer>
+
+  </div>
+</ion-content>
