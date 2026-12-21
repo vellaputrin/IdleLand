@@ -1,0 +1,185 @@
+<ion-content [fullscreen]="true">
+
+  <div class="page-container">
+
+    <!-- HEADER -->
+    <div class="top-header">
+      <div class="brand">
+        <div class="brand-icon">
+          <ion-icon name="leaf-outline"></ion-icon>
+        </div>
+
+        <div class="brand-text">
+          <h2>IdleLand</h2>
+          <p>Discover. Map. Utilize.</p>
+        </div>
+      </div>
+
+      <button class="back-button" routerLink="/dashboard">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+        <span>Dashboard</span>
+      </button>
+    </div>
+
+    <!-- PAGE TITLE -->
+    <section class="page-heading">
+      <div>
+        <p class="eyebrow">LAND MANAGEMENT</p>
+        <h1>Data Lahan</h1>
+        <p class="subtitle">
+          Kelola dan pantau informasi persebaran lahan dalam satu tempat.
+        </p>
+      </div>
+
+      <button class="add-button" routerLink="/tambah-lahan">
+        <ion-icon name="add-outline"></ion-icon>
+        <span>Tambah Lahan</span>
+      </button>
+    </section>
+
+    <!-- STATISTICS -->
+    <section class="statistics">
+
+      <div class="stat-card">
+        <div class="stat-icon green">
+          <ion-icon name="layers-outline"></ion-icon>
+        </div>
+
+        <div>
+          <p>Total Lahan</p>
+          <h2>{{ totalLahan }}</h2>
+          <span>Data terdaftar</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-icon yellow">
+          <ion-icon name="resize-outline"></ion-icon>
+        </div>
+
+        <div>
+          <p>Total Luas</p>
+          <h2>{{ totalLuas | number:'1.0-2' }}</h2>
+          <span>Meter persegi (m²)</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- SEARCH -->
+    <section class="data-section">
+
+      <div class="section-heading">
+        <div>
+          <h2>Daftar Lahan</h2>
+          <p>Informasi lahan yang telah ditambahkan.</p>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <ion-icon name="search-outline"></ion-icon>
+
+        <input type="text" placeholder="Cari nama atau alamat lahan..." />
+      </div>
+
+      <!-- LOADING -->
+      <div class="loading-state" *ngIf="isLoading">
+        <ion-spinner name="crescent"></ion-spinner>
+        <p>Memuat data lahan...</p>
+      </div>
+
+      <!-- ERROR -->
+      <div class="error-state" *ngIf="errorMessage">
+        <ion-icon name="alert-circle-outline"></ion-icon>
+        <p>{{ errorMessage }}</p>
+
+        <button (click)="loadLands()">
+          Coba Lagi
+        </button>
+      </div>
+
+      <!-- EMPTY STATE -->
+      <div class="empty-state" *ngIf="!isLoading && !errorMessage && lands.length === 0">
+        <div class="empty-icon">
+          <ion-icon name="map-outline"></ion-icon>
+        </div>
+
+        <h3>Belum Ada Data Lahan</h3>
+
+        <p>
+          Kamu belum menambahkan data lahan.
+          Mulai dengan mencatat lokasi dan informasi lahan yang ditemukan.
+        </p>
+
+        <button class="empty-add-button" routerLink="/tambah-lahan">
+          <ion-icon name="add-outline"></ion-icon>
+          Tambahkan Lahan Pertama
+        </button>
+      </div>
+
+      <!-- LAND LIST -->
+      <div class="land-list" *ngIf="!isLoading && lands.length > 0">
+
+        <div class="land-card" *ngFor="let land of lands">
+
+          <div class="land-card-header">
+            <div class="land-icon">
+              <ion-icon name="location-outline"></ion-icon>
+            </div>
+
+            <span class="condition-badge">
+              {{ land.condition }}
+            </span>
+          </div>
+
+          <div class="land-information">
+            <h3>{{ land.name }}</h3>
+
+            <p class="land-address">
+              <ion-icon name="location-outline"></ion-icon>
+              {{ land.address }}
+            </p>
+
+            <div class="land-details">
+              <div>
+                <span>Luas Lahan</span>
+                <strong>{{ land.area | number:'1.0-2' }} m²</strong>
+              </div>
+
+              <div>
+                <span>Potensi</span>
+                <strong>{{ land.potential }}</strong>
+              </div>
+            </div>
+
+            <p class="land-description">
+              {{ land.description }}
+            </p>
+          </div>
+
+          <div class="land-card-footer">
+            <span>
+              <ion-icon name="calendar-outline"></ion-icon>
+              {{ land.createdAt | date:'dd MMM yyyy' }}
+            </span>
+
+            <button class="detail-button" [routerLink]="['/detail-lahan', land.id]">
+              Detail
+              <ion-icon name="arrow-forward-outline"></ion-icon>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>© 2026 IdleLand. Spatial Insight for Better Land Utilization.</p>
+    </footer>
+
+  </div>
+
+</ion-content>

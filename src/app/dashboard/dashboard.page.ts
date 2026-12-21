@@ -1,7 +1,11 @@
 
-import { Component } from '@angular/core';
+import {
+  Component,
+  ChangeDetectorRef
+} from '@angular/core';
+
 import { CommonModule } from '@angular/common';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 
 import {
   IonContent,
@@ -21,10 +25,22 @@ import {
   analyticsOutline,
   arrowForwardOutline,
   personCircleOutline,
-  logOutOutline
+  logOutOutline,
+  timeOutline,
+  addCircleOutline,
+  createOutline
 } from 'ionicons/icons';
 
 import { AuthService } from '../core/auth.service';
+import { LandService, Land } from '../core/land.service';
+
+interface RecentActivity {
+  id: string;
+  name: string;
+  action: string;
+  date: string;
+  timestamp: number;
+}
 
 @Component({
   selector: 'app-dashboard',
@@ -33,6 +49,7 @@ import { AuthService } from '../core/auth.service';
   standalone: true,
   imports: [
     CommonModule,
+    RouterModule,
     IonContent,
     IonIcon
   ],
@@ -44,11 +61,21 @@ export class DashboardPage {
 
   isProfileMenuOpen = false;
   isLoggingOut = false;
+  isLoadingData = false;
+
+  totalLocations = 0;
+  totalAreaHa = 0;
+  totalMapped = 0;
+  totalPotential = 0;
+
+  recentActivities: RecentActivity[] = [];
 
   constructor(
     private authService: AuthService,
+    private landService: LandService,
     private router: Router,
-    private alertController: AlertController
+    private alertController: AlertController,
+    private cdr: ChangeDetectorRef
   ) {
 
     addIcons({
@@ -61,10 +88,18 @@ export class DashboardPage {
       analyticsOutline,
       arrowForwardOutline,
       personCircleOutline,
-      logOutOutline
+      logOutOutline,
+      timeOutline,
+      addCircleOutline,
+      createOutline
     });
 
     this.loadUserProfile();
+  }
+
+  // MEMUAT DATA SETIAP KALI DASHBOARD DIBUKA
+  ionViewWillEnter() {
+    this.loadDashboardData();
   }
 
   // LOAD USER PROFILE
@@ -74,6 +109,69 @@ export class DashboardPage {
     if (user) {
       this.userName = user.displayName || 'Pengguna';
       this.userEmail = user.email || '';
+    }
+  }
+
+  // MEMUAT STATISTIK DAN AKTIVITAS TERBARU
+  async loadDashboardData() {
+    this.isLoadingData = true;
+
+    try {
+      const lands = await this.landService.getLands();
+
+      // TOTAL LOKASI
+      this.totalLocations = lands.length;
+
+      // TOTAL LUAS DALAM HEKTARE
+      const totalArea = lands.reduce(
+        (total, land) => total + (Number(land.area) || 0),
+        0
+      );
+
+      this.totalAreaHa = totalArea / 10000;
+
+      // TOTAL LAHAN YANG MEMILIKI KOORDINAT
+      this.totalMapped = lands.filter(
+        land =>
+          land.latitude !== null &&
+          land.latitude !== undefined &&
+          land.longitude !== null &&
+          land.longitude !== undefined
+      ).length;
+
+      // TOTAL LAHAN YANG SUDAH MEMILIKI POTENSI
+      this.totalPotential = lands.filter(
+        land => !!land.potential
+      ).length;
+
+      // MENYUSUN AKTIVITAS TERBARU
+      this.recentActivities = lands
+        .map((land: Land) => {
+          const isUpdated = !!land.updatedAt;
+          const activityDate = isUpdated
+            ? land.updatedAt!
+            : land.createdAt || '';
+
+          return {
+            id: land.id || '',
+            name: land.name,
+            action: isUpdated
+              ? 'Data lahan diperbarui'
+              : 'Data lahan ditambahkan',
+            date: activityDate,
+            timestamp: activityDate
+              ? new Date(activityDate).getTime()
+              : 0
+          };
+        })
+        .sort((a, b) => b.timestamp - a.timestamp)
+        .slice(0, 5);
+
+    } catch (error) {
+      console.error('Gagal memuat Dashboard:', error);
+    } finally {
+      this.isLoadingData = false;
+      this.cdr.detectChanges();
     }
   }
 

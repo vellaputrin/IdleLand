@@ -19,9 +19,7 @@
           <ion-icon name="notifications-outline"></ion-icon>
         </button>
 
-        <button
-          class="profile-button"
-          (click)="toggleProfileMenu()">
+        <button class="profile-button" (click)="toggleProfileMenu()">
           <ion-icon name="person-circle-outline"></ion-icon>
         </button>
 
@@ -37,10 +35,7 @@
 
           <div class="profile-divider"></div>
 
-          <button
-            class="logout-button"
-            (click)="logout()"
-            [disabled]="isLoggingOut">
+          <button class="logout-button" (click)="logout()" [disabled]="isLoggingOut">
             <ion-icon name="log-out-outline"></ion-icon>
             {{ isLoggingOut ? 'Keluar...' : 'Logout' }}
           </button>
@@ -74,41 +69,50 @@
       </div>
 
       <div class="statistics-grid">
+
+        <!-- TOTAL LOKASI -->
         <div class="stat-card">
           <div class="stat-icon green">
             <ion-icon name="location-outline"></ion-icon>
           </div>
           <p>Total Lokasi</p>
-          <h3>0</h3>
+          <h3>{{ totalLocations }}</h3>
           <span>Lokasi terdata</span>
         </div>
 
+        <!-- TOTAL LUAS -->
         <div class="stat-card">
           <div class="stat-icon orange">
             <ion-icon name="layers-outline"></ion-icon>
           </div>
           <p>Total Luas</p>
-          <h3>0 <small>Ha</small></h3>
+          <h3>
+            {{ totalAreaHa | number:'1.2-2' }}
+            <small>Ha</small>
+          </h3>
           <span>Luas lahan terdata</span>
         </div>
 
+        <!-- TERPETAKAN -->
         <div class="stat-card">
           <div class="stat-icon blue">
             <ion-icon name="map-outline"></ion-icon>
           </div>
           <p>Terpetakan</p>
-          <h3>0</h3>
+          <h3>{{ totalMapped }}</h3>
           <span>Titik lokasi</span>
         </div>
 
+        <!-- POTENSI LAHAN -->
         <div class="stat-card">
           <div class="stat-icon purple">
             <ion-icon name="analytics-outline"></ion-icon>
           </div>
           <p>Potensi Lahan</p>
-          <h3>0</h3>
+          <h3>{{ totalPotential }}</h3>
           <span>Sudah dianalisis</span>
         </div>
+
       </div>
     </section>
 
@@ -122,6 +126,7 @@
       </div>
 
       <div class="menu-grid">
+
         <div class="menu-card">
           <div class="menu-icon">
             <ion-icon name="map-outline"></ion-icon>
@@ -131,7 +136,11 @@
           <ion-icon name="arrow-forward-outline" class="menu-arrow"></ion-icon>
         </div>
 
-        <div class="menu-card">
+        <div
+          class="menu-card"
+          [routerLink]="['/data-lahan']"
+          style="cursor: pointer;"
+        >
           <div class="menu-icon">
             <ion-icon name="layers-outline"></ion-icon>
           </div>
@@ -148,11 +157,13 @@
           <p>Identifikasi potensi pemanfaatan lahan berdasarkan kondisi spasial.</p>
           <ion-icon name="arrow-forward-outline" class="menu-arrow"></ion-icon>
         </div>
+
       </div>
     </section>
 
     <!-- RECENT ACTIVITY -->
     <section class="activity-section">
+
       <div class="section-heading">
         <div>
           <p class="section-label">LATEST UPDATE</p>
@@ -160,13 +171,66 @@
         </div>
       </div>
 
-      <div class="empty-activity">
+      <!-- LOADING -->
+      <div class="empty-activity" *ngIf="isLoadingData">
+        <ion-icon name="time-outline"></ion-icon>
+        <h3>Memuat Aktivitas...</h3>
+        <p>Sedang mengambil informasi terbaru.</p>
+      </div>
+
+      <!-- EMPTY STATE -->
+      <div
+        class="empty-activity"
+        *ngIf="!isLoadingData && recentActivities.length === 0"
+      >
         <div class="empty-icon">
           <ion-icon name="leaf-outline"></ion-icon>
         </div>
         <h3>Belum Ada Aktivitas</h3>
         <p>Aktivitas pengelolaan data lahan akan muncul di sini.</p>
       </div>
+
+      <!-- ACTIVITY LIST -->
+      <div
+        class="activity-list"
+        *ngIf="!isLoadingData && recentActivities.length > 0"
+      >
+
+        <div
+          class="activity-item"
+          *ngFor="let activity of recentActivities"
+          [routerLink]="['/detail-lahan', activity.id]"
+          style="cursor: pointer;"
+        >
+
+          <div class="activity-icon">
+            <ion-icon
+              [name]="activity.action === 'Data lahan diperbarui'
+                ? 'create-outline'
+                : 'add-circle-outline'"
+            ></ion-icon>
+          </div>
+
+          <div class="activity-information">
+            <h3>{{ activity.action }}</h3>
+
+            <p>{{ activity.name }}</p>
+
+            <span>
+              <ion-icon name="time-outline"></ion-icon>
+              {{ activity.date | date:'dd MMM yyyy, HH:mm' }}
+            </span>
+          </div>
+
+          <ion-icon
+            name="arrow-forward-outline"
+            class="activity-arrow"
+          ></ion-icon>
+
+        </div>
+
+      </div>
+
     </section>
 
     <!-- FOOTER -->

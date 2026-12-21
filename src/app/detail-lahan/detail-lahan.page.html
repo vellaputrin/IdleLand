@@ -1,0 +1,209 @@
+<ion-content [fullscreen]="true">
+
+  <div class="page-container">
+
+    <!-- HEADER -->
+    <div class="top-header">
+      <div class="brand">
+        <div class="brand-icon">
+          <ion-icon name="leaf-outline"></ion-icon>
+        </div>
+
+        <div class="brand-text">
+          <h2>IdleLand</h2>
+          <p>Discover. Map. Utilize.</p>
+        </div>
+      </div>
+
+      <button class="back-button" (click)="goBack()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+        <span>Kembali</span>
+      </button>
+    </div>
+
+    <!-- LOADING -->
+    <div class="loading-state" *ngIf="isLoading">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Memuat detail lahan...</p>
+    </div>
+
+    <!-- ERROR -->
+    <div class="error-state" *ngIf="!isLoading && errorMessage">
+      <ion-icon name="alert-circle-outline"></ion-icon>
+      <h3>Data Tidak Ditemukan</h3>
+      <p>{{ errorMessage }}</p>
+
+      <button (click)="goBack()">
+        Kembali ke Data Lahan
+      </button>
+    </div>
+
+    <!-- DETAIL CONTENT -->
+    <div class="detail-content" *ngIf="!isLoading && land">
+
+      <!-- PAGE HEADING -->
+      <section class="page-heading">
+        <div>
+          <p class="eyebrow">LAND INFORMATION</p>
+          <h1>Detail Lahan</h1>
+          <p class="subtitle">
+            Informasi lengkap mengenai lahan yang telah terdaftar.
+          </p>
+        </div>
+
+        <span class="condition-badge">
+          {{ land.condition }}
+        </span>
+      </section>
+
+      <!-- LAND IDENTITY -->
+      <section class="land-identity">
+        <div class="identity-icon">
+          <ion-icon name="location-outline"></ion-icon>
+        </div>
+
+        <div class="identity-information">
+          <span>Nama Lahan</span>
+          <h2>{{ land.name }}</h2>
+
+          <p>
+            <ion-icon name="location-outline"></ion-icon>
+            {{ land.address }}
+          </p>
+        </div>
+      </section>
+
+      <!-- STATISTICS -->
+      <section class="statistics">
+
+        <div class="stat-card">
+          <div class="stat-icon green">
+            <ion-icon name="resize-outline"></ion-icon>
+          </div>
+
+          <div>
+            <p>Luas Lahan</p>
+            <h2>{{ land.area | number:'1.0-2' }}</h2>
+            <span>Meter persegi (m²)</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon yellow">
+            <ion-icon name="layers-outline"></ion-icon>
+          </div>
+
+          <div>
+            <p>Potensi Pemanfaatan</p>
+            <h2>{{ land.potential }}</h2>
+            <span>Rekomendasi potensi</span>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- DESCRIPTION -->
+      <section class="information-card">
+        <div class="card-heading">
+          <div class="heading-icon">
+            <ion-icon name="document-text-outline"></ion-icon>
+          </div>
+
+          <div>
+            <h3>Deskripsi Lahan</h3>
+            <p>Informasi kondisi dan karakteristik lahan.</p>
+          </div>
+        </div>
+
+        <p class="description-text">
+          {{ land.description || 'Belum ada deskripsi untuk lahan ini.' }}
+        </p>
+      </section>
+
+      <!-- LOCATION -->
+      <section class="information-card">
+        <div class="card-heading">
+          <div class="heading-icon">
+            <ion-icon name="map-outline"></ion-icon>
+          </div>
+
+          <div>
+            <h3>Informasi Lokasi</h3>
+            <p>Koordinat geografis lokasi lahan.</p>
+          </div>
+        </div>
+
+        <div class="coordinate-list">
+
+          <div class="coordinate-item">
+            <span>Latitude</span>
+            <strong>
+              {{ land.latitude ?? 'Belum tersedia' }}
+            </strong>
+          </div>
+
+          <div class="coordinate-item">
+            <span>Longitude</span>
+            <strong>
+              {{ land.longitude ?? 'Belum tersedia' }}
+            </strong>
+          </div>
+
+        </div>
+
+        <div class="location-note">
+          <ion-icon name="navigate-outline"></ion-icon>
+          <p>
+            Koordinat menunjukkan posisi geografis lahan yang telah dicatat.
+          </p>
+        </div>
+      </section>
+
+      <!-- DATE -->
+      <section class="information-card date-card">
+        <div class="card-heading">
+          <div class="heading-icon">
+            <ion-icon name="calendar-outline"></ion-icon>
+          </div>
+
+          <div>
+            <h3>Informasi Pendataan</h3>
+            <p>Riwayat pencatatan data lahan.</p>
+          </div>
+        </div>
+
+        <div class="date-information">
+          <span>Tanggal Ditambahkan</span>
+
+          <strong>
+            {{ land.createdAt ? (land.createdAt | date:'dd MMMM yyyy, HH:mm') : 'Tidak tersedia' }}
+          </strong>
+        </div>
+      </section>
+
+
+      <!-- FOOTER ACTION -->
+      <div class="bottom-action">
+
+        <button class="back-action-button" [routerLink]="['/edit-lahan', land.id]">
+          <ion-icon name="create-outline"></ion-icon>
+          Edit Data Lahan
+        </button>
+
+        <button class="back-action-button secondary" (click)="goBack()">
+          <ion-icon name="arrow-back-outline"></ion-icon>
+          Kembali ke Daftar Lahan
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>© 2026 IdleLand. Spatial Insight for Better Land Utilization.</p>
+    </footer>
+
+  </div>
+
+</ion-content>

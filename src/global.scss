@@ -1,8 +1,18 @@
+
 /*
  * IDLELAND - GLOBAL STYLES
  */
 
-/* CORE IONIC */
+/* =========================================
+   FONT IMPORT
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* =========================================
+   CORE IONIC
+========================================= */
+
 @import "@ionic/angular/css/core.css";
 @import "@ionic/angular/css/normalize.css";
 @import "@ionic/angular/css/structure.css";
@@ -15,9 +25,30 @@
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 
-@import '@ionic/angular/css/palettes/dark.system.css';
+@import "@ionic/angular/css/palettes/dark.system.css";
 
+/* =========================================
+   GLOBAL FONT - PLUS JAKARTA SANS
+========================================= */
 
+:root {
+  --ion-font-family: 'Plus Jakarta Sans', sans-serif;
+  --ion-default-font: 'Plus Jakarta Sans', sans-serif;
+}
+
+html,
+body,
+ion-app {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+body,
+button,
+input,
+textarea,
+select {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
 
 /* =========================================
    IDLELAND CUSTOM ALERT
@@ -31,6 +62,7 @@ ion-alert.idleland-confirm-alert {
   --min-width: 280px;
   --border-radius: 20px;
   --box-shadow: 0 18px 50px rgba(23, 61, 46, 0.18);
+  font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
 ion-alert.idleland-confirm-alert::part(container) {
@@ -42,6 +74,7 @@ ion-alert.idleland-confirm-alert::part(container) {
 
 ion-alert.idleland-confirm-alert::part(title) {
   color: #173d2e;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 20px;
   font-weight: 800;
   padding: 25px 22px 8px;
@@ -49,6 +82,7 @@ ion-alert.idleland-confirm-alert::part(title) {
 
 ion-alert.idleland-confirm-alert::part(message) {
   color: #829087;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 13px;
   line-height: 1.7;
   padding: 5px 22px 20px;
@@ -66,6 +100,7 @@ ion-alert.idleland-confirm-alert::part(button) {
   margin: 0;
   border: none;
   border-radius: 11px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 12px;
   font-weight: 700;
   text-transform: none;

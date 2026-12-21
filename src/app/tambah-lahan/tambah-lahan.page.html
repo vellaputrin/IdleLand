@@ -1,0 +1,301 @@
+
+<ion-content [fullscreen]="true">
+
+  <div class="page-container">
+
+    <!-- HEADER -->
+    <div class="top-header">
+
+      <div class="brand">
+        <div class="brand-icon">
+          <ion-icon name="leaf-outline"></ion-icon>
+        </div>
+
+        <div class="brand-text">
+          <h2>IdleLand</h2>
+          <p>Discover. Map. Utilize.</p>
+        </div>
+      </div>
+
+      <button class="back-button" type="button" (click)="goBack()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+        <span>Kembali</span>
+      </button>
+
+    </div>
+
+    <!-- LOADING DATA -->
+    <div class="loading-state" *ngIf="isLoading">
+
+      <ion-spinner name="crescent"></ion-spinner>
+
+      <p>Memuat data lahan...</p>
+
+    </div>
+
+    <!-- PAGE CONTENT -->
+    <ng-container *ngIf="!isLoading">
+
+      <!-- PAGE HEADING -->
+      <section class="page-heading">
+
+        <p class="eyebrow">LAND MANAGEMENT</p>
+
+        <h1>
+          {{ isEditMode ? 'Edit Data Lahan' : 'Tambah Data Lahan' }}
+        </h1>
+
+        <p class="subtitle">
+          {{
+            isEditMode
+            ? 'Perbarui informasi lahan yang telah terdaftar.'
+            : 'Lengkapi informasi lahan untuk membantu proses pemetaan dan analisis potensi pemanfaatan lahan.'
+          }}
+        </p>
+
+      </section>
+
+      <!-- FORM -->
+      <section class="form-container">
+
+        <div class="form-heading">
+
+          <div class="form-heading-icon">
+            <ion-icon name="document-text-outline"></ion-icon>
+          </div>
+
+          <div>
+            <h2>Informasi Lahan</h2>
+            <p>Masukkan informasi lahan secara lengkap.</p>
+          </div>
+
+        </div>
+
+        <div class="form-grid">
+
+          <!-- NAMA LAHAN -->
+          <div class="form-group full-width">
+
+            <label>Nama Lahan <span>*</span></label>
+
+            <input
+              type="text"
+              placeholder="Contoh: Lahan Kosong Jalan Kaliurang"
+              [(ngModel)]="land.name"
+              name="name"
+            />
+
+          </div>
+
+          <!-- ALAMAT -->
+          <div class="form-group full-width">
+
+            <label>Alamat atau Lokasi <span>*</span></label>
+
+            <textarea
+              rows="3"
+              placeholder="Masukkan alamat atau deskripsi lokasi lahan..."
+              [(ngModel)]="land.address"
+              name="address"
+            ></textarea>
+
+          </div>
+
+          <!-- LUAS -->
+          <div class="form-group">
+
+            <label>Luas Lahan (m²) <span>*</span></label>
+
+            <input
+              type="number"
+              min="0"
+              placeholder="Contoh: 500"
+              [(ngModel)]="land.area"
+              name="area"
+            />
+
+          </div>
+
+          <!-- KONDISI -->
+          <div class="form-group">
+
+            <label>Kondisi Lahan <span>*</span></label>
+
+            <select [(ngModel)]="land.condition" name="condition">
+
+              <option value="" disabled>Pilih kondisi lahan</option>
+
+              <option value="Kosong">Kosong</option>
+              <option value="Tidak Terawat">Tidak Terawat</option>
+              <option value="Vegetasi Liar">Vegetasi Liar</option>
+              <option value="Bangunan Terbengkalai">Bangunan Terbengkalai</option>
+              <option value="Lainnya">Lainnya</option>
+
+            </select>
+
+          </div>
+
+          <!-- POTENSI -->
+          <div class="form-group full-width">
+
+            <label>Potensi Pemanfaatan <span>*</span></label>
+
+            <select [(ngModel)]="land.potential" name="potential">
+
+              <option value="" disabled>Pilih potensi pemanfaatan</option>
+
+              <option value="Ruang Terbuka Hijau">Ruang Terbuka Hijau</option>
+              <option value="Pertanian Perkotaan">Pertanian Perkotaan</option>
+              <option value="Fasilitas Umum">Fasilitas Umum</option>
+              <option value="Area Komersial">Area Komersial</option>
+              <option value="Ruang Publik">Ruang Publik</option>
+              <option value="Lainnya">Lainnya</option>
+
+            </select>
+
+          </div>
+
+          <!-- DESKRIPSI -->
+          <div class="form-group full-width">
+
+            <label>Deskripsi Lahan</label>
+
+            <textarea
+              rows="4"
+              placeholder="Jelaskan kondisi fisik, lingkungan sekitar, aksesibilitas, dan informasi tambahan..."
+              [(ngModel)]="land.description"
+              name="description"
+            ></textarea>
+
+          </div>
+
+        </div>
+
+        <!-- KOORDINAT -->
+        <div class="coordinate-section">
+
+          <div class="coordinate-heading">
+
+            <div class="coordinate-icon">
+              <ion-icon name="location-outline"></ion-icon>
+            </div>
+
+            <div>
+              <h3>Lokasi Koordinat</h3>
+              <p>Masukkan atau ambil titik koordinat lokasi lahan.</p>
+            </div>
+
+          </div>
+
+          <!-- BUTTON GPS -->
+          <button
+            type="button"
+            class="location-button"
+            (click)="getCurrentLocation()"
+            [disabled]="isGettingLocation"
+          >
+
+            <ion-icon name="navigate-outline"></ion-icon>
+
+            <span>
+              {{
+                isGettingLocation
+                ? 'Mengambil Lokasi...'
+                : 'Gunakan Lokasi Saya'
+              }}
+            </span>
+
+          </button>
+
+          <!-- LATITUDE & LONGITUDE -->
+          <div class="form-grid">
+
+            <div class="form-group">
+
+              <label>Latitude</label>
+
+              <input
+                type="number"
+                step="any"
+                placeholder="Contoh: -7.797068"
+                [(ngModel)]="latitude"
+                name="latitude"
+              />
+
+            </div>
+
+            <div class="form-group">
+
+              <label>Longitude</label>
+
+              <input
+                type="number"
+                step="any"
+                placeholder="Contoh: 110.370529"
+                [(ngModel)]="longitude"
+                name="longitude"
+              />
+
+            </div>
+
+          </div>
+
+          <p class="coordinate-note">
+
+            <ion-icon name="map-outline"></ion-icon>
+
+            Koordinat GPS akan terisi secara otomatis.
+            Kamu juga bisa mengubahnya secara manual.
+
+          </p>
+
+        </div>
+
+        <!-- BUTTON ACTIONS -->
+        <div class="form-actions">
+
+          <button
+            type="button"
+            class="cancel-button"
+            (click)="goBack()"
+          >
+
+            <ion-icon name="close-outline"></ion-icon>
+
+            Batal
+
+          </button>
+
+          <button
+            type="button"
+            class="save-button"
+            (click)="saveLand()"
+            [disabled]="isSaving || isLoading"
+          >
+
+            <ion-icon name="save-outline"></ion-icon>
+
+            {{
+              isSaving
+              ? 'Menyimpan...'
+              : (isEditMode ? 'Simpan Perubahan' : 'Simpan Data Lahan')
+            }}
+
+          </button>
+
+        </div>
+
+      </section>
+
+    </ng-container>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>
+        © 2026 IdleLand. Spatial Insight for Better Land Utilization.
+      </p>
+    </footer>
+
+  </div>
+
+</ion-content>
